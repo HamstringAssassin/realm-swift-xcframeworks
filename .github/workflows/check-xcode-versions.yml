@@ -1,0 +1,19 @@
+name: Check Xcode Versions
+
+# Runs on every PR, so it can be a required status check.
+# Re-run the job to check again after the runner image changes.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Xcode versions exist on runner
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Xcode versions
+        run: bash scripts/check-xcode-versions.sh
