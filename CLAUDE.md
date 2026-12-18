@@ -8,7 +8,9 @@ realm/realm-swift does publish XCFrameworks in its own releases, but they lag mo
 
 ## Build environment
 
-GitHub Actions builds run on the **Mac Mini self-hosted runner** (euler), not on GitHub-hosted runners. Builds trigger on a daily cron job and on manual dispatch.
+All jobs run on GitHub-hosted larger macOS runners with the `xcode-27` label (image `xcode-27-arm64`). No self-hosted runner is used. Builds trigger on a daily cron job and on manual dispatch.
+
+Each entry in [config/xcode-versions.json](config/xcode-versions.json) must name an app that is installed on that image and reports that version. [scripts/check-xcode-versions.sh](scripts/check-xcode-versions.sh) checks this on every PR and before every build. On the image, `Xcode.app` is not always the newest Xcode, so name the versioned app (for example `Xcode_27.2`).
 
 ## Consumer
 

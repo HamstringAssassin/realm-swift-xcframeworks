@@ -1,5 +1,6 @@
 {
   "versions": [
-    { "version": "27.3", "app": "Xcode" }
+    { "version": "27.2", "app": "Xcode_27.2" },
+    { "version": "27.3", "app": "Xcode_27.3" }
   ]
 }

@@ -38,6 +38,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Xcode versions
+        run: bash scripts/check-xcode-versions.sh
+
       - name: Build xcframeworks
         run: |
           bash scripts/build-xcframework.sh \
